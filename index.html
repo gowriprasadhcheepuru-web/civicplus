@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Portal Login</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="public-portal">
+  <a href="#loginMain" class="skip-link" data-i18n="skip_to_main">Skip to main content</a>
+
+  <!-- ==================== LOGIN HEADER ==================== -->
+  <header class="public-header no-print">
+    <div class="public-nav-bar">
+      <a class='brand-lockup' href='/'>
+        <div class="brand-logo-box">
+          <img src="assets/logo.svg" alt="CivicPulse Logo" class="brand-logo-img" />
+        </div>
+        <div class="brand-lockup-text">
+          <span class="brand-title">Civic<span>Pulse</span></span>
+          <span class="brand-sub" data-i18n="brand_sub">Smart City Complaint Management System</span>
+        </div>
+      </a>
+
+      <div class="public-auth-actions">
+        <select id="langSwitcher" class="lang-select" aria-label="Select Language">
+          <option value="en">🌐 English</option>
+          <option value="te">🌐 తెలుగు</option>
+          <option value="hi">🌐 हिन्दी</option>
+          <option value="or">🌐 ଓଡ଼ିଆ</option>
+        </select>
+        <button type="button" class="btn btn-primary btn-sm" id="topUserTabBtn" data-i18n="btn_citizen_login">Citizen Login</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="topAdminTabBtn" data-i18n="btn_admin_login_nav">Admin Login</button>
+        <button type="button" class="btn btn-outline btn-sm" id="topRegisterTabBtn" data-i18n="btn_register">Register</button>
+        <a class='btn btn-saffron btn-sm' data-i18n='nav_public_portal' href='/public'>🌐 Public Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="public-main" id="loginMain" tabindex="-1">
+    <div class="auth-switch-shell">
+      <div class="as-container" id="authSwitchContainer">
+        <div class="as-forms-container">
+          <div class="as-signin-signup">
+            <!-- ==================== SIGN IN PANE (CITIZEN / ADMIN / FORGOT) ==================== -->
+            <div class="as-form-pane as-sign-in-pane">
+              <div class="as-role-pills" id="asRolePills">
+                <button type="button" class="as-role-btn active" id="asRoleCitizenBtn" data-auth-tab="user-login">👤 Citizen</button>
+                <button type="button" class="as-role-btn" id="asRoleAdminBtn" data-auth-tab="admin-login">🛡️ Admin</button>
+              </div>
+
+              <!-- Citizen Login Form -->
+              <form id="userLoginForm" class="auth-form">
+                <h2 class="as-title" data-i18n="user_login_title">Citizen Sign In</h2>
+                <p class="as-sub" data-i18n="user_login_sub">Access your Citizen Dashboard &amp; track complaints.</p>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">📧</span>
+                  <input type="email" id="userLoginEmail" required placeholder="Citizen Email (aarav@citizen.city)" />
+                </div>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">🔒</span>
+                  <input type="password" id="userLoginPassword" required placeholder="Password" />
+                  <button type="button" class="auth-pwd-toggle" data-toggle-pwd="userLoginPassword" aria-label="Toggle password visibility">👁️</button>
+                </div>
+
+                <div class="auth-remember-forgot" style="width:100%;max-width:380px;">
+                  <label class="auth-remember"><input type="checkbox" id="userRememberMe" checked /><span>Remember me</span></label>
+                  <button type="button" class="auth-link-btn" id="userForgotPwdBtn" data-i18n="btn_forgot_password">Forgot Password?</button>
+                </div>
+
+                <div id="userLoginError" class="form-error hidden" style="width:100%;max-width:380px;margin-top:8px;"></div>
+                <button type="submit" class="as-btn" data-i18n="btn_user_login">Citizen Login</button>
+
+                <div class="auth-demo-box" style="width:100%;max-width:380px;">
+                  <span>Demo: <code>aarav@citizen.city</code> / <code>citizen123</code></span>
+                  <button type="button" class="btn btn-outline btn-sm" id="fillCitizenDemoBtn">Fill Demo</button>
+                </div>
+              </form>
+
+              <!-- Admin Login Form -->
+              <form id="adminLoginForm" class="auth-form hidden">
+                <h2 class="as-title" data-i18n="admin_login_title">Admin Sign In</h2>
+                <p class="as-sub" data-i18n="admin_login_sub">Municipal officers manage city grievances &amp; analytics.</p>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">🏛️</span>
+                  <select id="adminLoginDept" aria-label="Municipal Wing">
+                    <option value="Headquarters">Municipal Commissioner HQ</option>
+                    <option value="Road & Transport Department">Road &amp; Transport Dept</option>
+                    <option value="Water & Pipeline Leakage Department">Water &amp; Pipeline Dept</option>
+                    <option value="Streetlight & Electrical Department">Streetlight &amp; Electrical Dept</option>
+                    <option value="Drainage & Sewage Department">Drainage &amp; Sewage Dept</option>
+                    <option value="Sanitation & Solid Waste Department">Sanitation &amp; Waste Dept</option>
+                  </select>
+                </div>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">📧</span>
+                  <input type="email" id="adminLoginEmail" required placeholder="Admin Email (admin@smartcity.gov)" />
+                </div>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">🔒</span>
+                  <input type="password" id="adminLoginPassword" required placeholder="Password" />
+                  <button type="button" class="auth-pwd-toggle" data-toggle-pwd="adminLoginPassword" aria-label="Toggle password visibility">👁️</button>
+                </div>
+
+                <div class="auth-remember-forgot" style="width:100%;max-width:380px;">
+                  <label class="auth-remember"><input type="checkbox" id="adminRememberMe" checked /><span>Remember me</span></label>
+                  <button type="button" class="auth-link-btn" id="adminForgotPwdBtn" data-i18n="btn_forgot_password">Forgot Password?</button>
+                </div>
+
+                <div id="adminLoginError" class="form-error hidden" style="width:100%;max-width:380px;margin-top:8px;"></div>
+                <button type="submit" class="as-btn" data-i18n="btn_admin_login">Admin Login</button>
+
+                <div class="auth-demo-box" style="width:100%;max-width:380px;">
+                  <span>Demo: <code>admin@smartcity.gov</code> / <code>admin123</code></span>
+                  <button type="button" class="btn btn-outline btn-sm" id="fillAdminDemoBtn">Fill Demo</button>
+                </div>
+              </form>
+
+              <!-- Forgot Password Form -->
+              <form id="forgotPasswordForm" class="auth-form hidden">
+                <h2 class="as-title" data-i18n="forgot_title">Reset Password</h2>
+                <p class="as-sub" data-i18n="forgot_sub">Verify email and registered phone to reset password.</p>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">🪪</span>
+                  <select id="forgotRoleSelect" aria-label="Account Type">
+                    <option value="citizen" data-i18n="role_Citizen">Citizen</option>
+                    <option value="admin" data-i18n="role_Admin">Admin</option>
+                  </select>
+                </div>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">📞</span>
+                  <input type="tel" id="forgotPhone" required placeholder="Registered Phone (+91...)" />
+                </div>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">📧</span>
+                  <input type="email" id="forgotEmail" required placeholder="Registered Email" />
+                </div>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">🔒</span>
+                  <input type="password" id="forgotNewPassword" required minlength="6" placeholder="New Password (min 6)" />
+                </div>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">🔒</span>
+                  <input type="password" id="forgotConfirmPassword" required minlength="6" placeholder="Confirm Password" />
+                </div>
+
+                <div id="forgotPwdError" class="form-error hidden" style="width:100%;max-width:380px;"></div>
+                <div class="auth-btn-row" style="width:100%;max-width:380px;">
+                  <button type="button" class="btn btn-outline" id="forgotBackToLoginBtn" data-i18n="btn_back_to_login">← Back</button>
+                  <button type="submit" class="btn btn-primary" style="flex:1;" data-i18n="btn_reset_password">Reset Password</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- ==================== SIGN UP PANE (CITIZEN REGISTRATION) ==================== -->
+            <div class="as-form-pane as-sign-up-pane">
+              <form id="registerForm" class="auth-form">
+                <h2 class="as-title" data-i18n="reg_title">Citizen Sign Up</h2>
+                <p class="as-sub" data-i18n="reg_sub">Create an account to submit &amp; track complaints.</p>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">👤</span>
+                  <input type="text" id="regName" required minlength="2" placeholder="Full Name (e.g. Priya Sharma)" />
+                </div>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">📞</span>
+                  <input type="tel" id="regPhone" required pattern="[0-9+\-\s]{7,15}" placeholder="Phone (+91 98765 43210)" />
+                </div>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">📧</span>
+                  <input type="email" id="regEmail" required placeholder="Email Address" />
+                </div>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">📍</span>
+                  <select id="regWard" required aria-label="Ward or Zone">
+                    <option value="Ward 1 - Central">Ward 1 - Central</option>
+                    <option value="Ward 2 - North">Ward 2 - North</option>
+                    <option value="Ward 3 - South">Ward 3 - South</option>
+                    <option value="Ward 4 - East">Ward 4 - East</option>
+                    <option value="Ward 5 - West">Ward 5 - West</option>
+                  </select>
+                </div>
+
+                <div class="as-input-field">
+                  <span class="as-icon" aria-hidden="true">🔒</span>
+                  <input type="password" id="regPassword" required minlength="6" placeholder="Password (min 6 characters)" />
+                  <button type="button" class="auth-pwd-toggle" data-toggle-pwd="regPassword" aria-label="Toggle password visibility">👁️</button>
+                </div>
+
+                <div id="registerError" class="form-error hidden" style="width:100%;max-width:380px;"></div>
+                <button type="submit" class="as-btn" data-i18n="btn_reg_submit">Sign Up &amp; Continue</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDING OVERLAY PANELS ==================== -->
+        <div class="as-panels-container">
+          <div class="as-panel as-left-panel">
+            <div class="as-content">
+              <div class="as-panel-logo">
+                <img src="assets/logo.svg" alt="CivicPulse Crest" />
+              </div>
+              <h3>New to CivicPulse?</h3>
+              <p>
+                Join your Smart City grievance portal today. Report civic issues with GPS &amp; photos and track real-time resolution.
+              </p>
+              <button type="button" class="as-btn-transparent" id="asGoSignUpBtn">Sign up</button>
+            </div>
+          </div>
+
+          <div class="as-panel as-right-panel">
+            <div class="as-content">
+              <div class="as-panel-logo">
+                <img src="assets/logo.svg" alt="CivicPulse Crest" />
+              </div>
+              <h3>Already Registered?</h3>
+              <p>
+                Welcome back! Sign in as a Citizen or Municipal Admin to open your dedicated dashboard.
+              </p>
+              <button type="button" class="as-btn-transparent" id="asGoSignInBtn">Sign in</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="as-bottom-bar">
+        <span class="muted" data-i18n="demo_notice_badge">Frontend Demonstration Mode • Data persisted locally in browser</span>
+        <a class='btn btn-outline btn-sm' href='/public'>🌐 Browse Public Portal (No Login Required) →</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/pages/portal-shared.js"></script>
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>
